@@ -1,0 +1,120 @@
+/* =========================
+   Project case study layout
+   Link this after a project page's own stylesheet:
+     <link rel="stylesheet" href="../../case-study.css">
+   ========================= */
+.case-study {
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 0 1.5rem 3rem;
+  color: #FFFCE8;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  line-height: 1.65;
+}
+
+.cs-hero {
+  width: 100%;
+  max-height: 480px;
+  object-fit: cover;
+  display: block;
+  border-radius: 12px;
+  margin: 2rem 0 1.5rem;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.45);
+}
+
+.cs-badge {
+  display: inline-block;
+  font-size: 0.8rem;
+  font-weight: 700;
+  padding: 0.2rem 0.7rem;
+  border-radius: 999px;
+  background: #824C71;
+  margin-right: 0.4rem;
+}
+
+.cs-badge.best { background: #697921; }
+
+.cs-meta {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+  gap: 1rem;
+  padding: 1rem 1.2rem;
+  margin: 1.2rem 0 2rem;
+  background: #1c2721;
+  border-left: 5px solid #697921;
+  border-radius: 6px;
+}
+
+.cs-meta dt { font-size: 0.75rem; text-transform: uppercase; letter-spacing: 1px; color: #aeb8b0; }
+.cs-meta dd { margin: 0; font-weight: 600; }
+
+.cs-tags { display: flex; flex-wrap: wrap; gap: 0.4rem; list-style: none; padding: 0; margin: 0 0 2rem; }
+.cs-tags li {
+  font-size: 0.85rem;
+  padding: 0.2rem 0.7rem;
+  border: 1px solid #697921;
+  border-radius: 999px;
+  background: rgba(105, 121, 33, 0.25);
+}
+
+/* sections stay the cream cards used on the existing project pages */
+.case-study section {
+  max-width: none;
+  margin: 0 0 2rem;
+  color: #1c1915;
+}
+
+.case-study section h2 {
+  text-align: left;
+}
+
+/* big number callouts for the Impact section */
+.cs-stats {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+  gap: 1rem;
+  margin-top: 1rem;
+}
+
+.cs-stat {
+  background: #1c2721;
+  border-radius: 10px;
+  padding: 1rem;
+  text-align: center;
+}
+
+.cs-stat strong { display: block; font-size: 2rem; color: #b5c934; line-height: 1.1; }
+.cs-stat span { font-size: 0.9rem; color: #d6dccf; }
+
+.cs-gallery {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 1rem;
+}
+
+.cs-gallery figure { margin: 0; }
+.cs-gallery img { width: 100%; border-radius: 8px; display: block; }
+.cs-gallery figcaption { font-size: 0.85rem; color: #555; margin-top: 0.3rem; }
+
+.cs-video { width: 100%; border-radius: 10px; background: #000; }
+
+.cs-links { display: flex; flex-wrap: wrap; gap: 0.8rem; }
+.cs-links a {
+  display: inline-block;
+  text-decoration: none;
+  background: #824C71;
+  color: #FFFCE8;
+  padding: 0.6rem 1.2rem;
+  border-radius: 8px;
+  font-weight: 600;
+}
+.cs-links a:hover { background: #4e2e45; }
+
+/* code snippets (Prism theme handles the colors) */
+.case-study pre[class*="language-"] {
+  border-radius: 10px;
+  font-size: 0.9rem;
+  margin: 1rem 0;
+}
+
+.cs-code-caption { font-size: 0.9rem; color: #555; margin-top: -0.3rem; }

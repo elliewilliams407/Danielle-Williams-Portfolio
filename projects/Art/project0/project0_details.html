@@ -3,60 +3,179 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Art Gallery | Danielle Williams</title>
+  <title>Wonders of the World Project | Danielle Williams</title>
   <link rel="stylesheet" href="../style.css">
-  
+  <link rel="stylesheet" href="../lightbox.css">
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+        integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="">
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
+          integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+  <script src="../lightbox.js"></script>
+  <style>
+    .wonders-intro {
+      max-width: 800px;
+      margin: 0 auto;
+      padding: 2rem 2rem 0;
+      color: #FFFCE8;
+      text-align: center;
+    }
+
+    .wonders-intro h2 { margin: 0 0 0.5rem; }
+    .wonders-intro p { margin: 0; opacity: 0.85; }
+
+    #wonders-map {
+      height: 520px;
+      max-width: 1200px;
+      margin: 1.5rem auto 0;
+      border: 6px solid #FFFCE8;
+      border-radius: 4px;
+    }
+
+    @media (max-width: 700px) {
+      #wonders-map { height: 380px; margin: 1.5rem 1rem 0; }
+    }
+
+    /* map popups */
+    .wonder-popup { width: 200px; font-family: 'Segoe UI', Tahoma, sans-serif; }
+    .wonder-popup img { width: 100%; height: 140px; object-fit: cover; display: block; border-radius: 2px; }
+    .wonder-popup h3 { margin: 8px 0 2px; font-size: 1rem; }
+    .wonder-popup .meta { margin: 0; color: #555; font-size: 0.85rem; }
+    .wonder-popup .why { margin: 6px 0 0; font-style: italic; font-size: 0.85rem; }
+    .wonder-popup button {
+      margin-top: 8px; width: 100%; padding: 6px; cursor: pointer;
+      border: none; background: #4e2e45; color: #FFFCE8; font-weight: 600;
+    }
+    .wonder-popup button:hover { background: #824C71; }
+
+    /* category colors for the pins */
+    .wonder-pin {
+      width: 18px; height: 18px; border-radius: 50%;
+      border: 3px solid #FFFCE8; box-shadow: 0 2px 6px rgba(0,0,0,0.5);
+    }
+    .pin-old     { background: #824C71; }
+    .pin-new     { background: #697921; }
+    .pin-natural { background: #2f7f86; }
+
+    .map-legend {
+      display: flex; gap: 18px; justify-content: center; flex-wrap: wrap;
+      color: #FFFCE8; font-size: 0.9rem; margin-top: 10px;
+    }
+    .map-legend span { display: inline-flex; align-items: center; gap: 6px; }
+    .map-legend .wonder-pin { width: 12px; height: 12px; border-width: 2px; }
+
+    .gallery-heading { color: #FFFCE8; text-align: center; margin: 3rem 0 0; }
+  </style>
 </head>
 <body>
   <header>
-    <h1>Wonder of the World Project</h1>
-    <p>A showcase of a select Old, New, and Natural Wonders of the World! The point of this project was to experiement with different art forms while also capitalizing on the unique advantages they each provide. This was a project done for AP Art and Design and recieved a 5 by College Board.</p>
+    <h1>Wonders of the World Project</h1>
+    <p>A showcase of select Old, New, and Natural Wonders of the World! The point of this project was to experiment with different art forms while also capitalizing on the unique advantages they each provide. This was a project done for AP Art and Design and received a 5 from the College Board.</p>
   </header>
 
+  <section class="wonders-intro">
+    <h2>Explore the map</h2>
+    <p>Click a pin to see the piece I made for that wonder and the medium I chose for it.</p>
+  </section>
+
+  <div id="wonders-map" role="region" aria-label="World map of the wonders in this project"></div>
+  <div class="map-legend">
+    <span><i class="wonder-pin pin-old"></i> Old Wonder</span>
+    <span><i class="wonder-pin pin-new"></i> New Wonder</span>
+    <span><i class="wonder-pin pin-natural"></i> Natural Wonder</span>
+  </div>
+
+  <h2 class="gallery-heading">The full collection</h2>
+
+  <!--
+    TODO (Ellie): to add your thoughts about a piece, give its gallery-item a
+    data-thoughts="..." attribute. It will show in the enlarged view.
+  -->
   <section class="gallery">
     <div class="gallery-item">
-      <img src="coll.jpg" alt="Artwork 1">
+      <img src="coll.jpg" alt="Charcoal drawing of the Colosseum">
       <div class="caption">The Colosseum - New Wonder - Charcoal</div>
     </div>
     <div class="gallery-item">
-      <img src="coral.jpg" alt="Artwork 2">
+      <img src="coral.jpg" alt="Color pencil drawing of the Great Barrier Reef">
       <div class="caption">The Great Barrier Reef - Natural Wonder - Color Pencil</div>
     </div>
     <div class="gallery-item">
-      <img src="greatwall.jpg" alt="Artwork 3">
+      <img src="greatwall.jpg" alt="Chinese ink painting of the Great Wall of China">
       <div class="caption">The Great Wall of China - New Wonder - Chinese Ink</div>
     </div>
     <div class="gallery-item">
-      <img src="mteverest.jpg" alt="Artwork 4">
+      <img src="mteverest.jpg" alt="Gouache painting of Mount Everest">
       <div class="caption">Mount Everest - Natural Wonder - Gouache</div>
     </div>
-        <div class="gallery-item">
-      <img src="tajmahal.jpg" alt="Artwork 4">
+    <div class="gallery-item">
+      <img src="tajmahal.jpg" alt="Acrylic painting of the Taj Mahal">
       <div class="caption">The Taj Mahal - New Wonder - Acrylic</div>
     </div>
-        <div class="gallery-item">
-      <img src="pyramids.jpg" alt="Artwork 4">
+    <div class="gallery-item">
+      <img src="pyramids.jpg" alt="Chalk pastel drawing of the Great Pyramids of Giza">
       <div class="caption">The Great Pyramids of Giza - Old Wonder - Chalk Pastel</div>
     </div>
-        <div class="gallery-item">
-      <img src="northernlights.jpg" alt="Artwork 4">
+    <div class="gallery-item">
+      <img src="northernlights.jpg" alt="Oil pastel drawing of the Northern Lights">
       <div class="caption">The Northern Lights - Natural Wonder - Oil Pastel</div>
     </div>
-        </div>
-        <div class="gallery-item">
-      <img src="watercolor.jpg" alt="Artwork 4">
+    <div class="gallery-item">
+      <img src="watercolor.jpg" alt="Watercolor and pen drawing of the Lighthouse of Alexandria">
       <div class="caption">Lighthouse of Alexandria - Old Wonder - Watercolor and Pen Mixed Media</div>
     </div>
-        </div>
-        <div class="gallery-item">
-      <img src="petra.jpg" alt="Artwork 4">
+    <div class="gallery-item">
+      <img src="petra.jpg" alt="Pointillism drawing of Petra">
       <div class="caption">Petra - New Wonder - Pointillism</div>
     </div>
   </section>
 
-    <footer>
+  <footer>
     <a href="../art_Details.html">&larr;Back to Art Projects</a>
   </footer>
-  
+
+  <script>
+    // One entry per wonder. "index" matches the piece's position in the gallery above.
+    // TODO (Ellie): fill in "why" for each one (why that medium fits the place)
+    // and it will appear in the pin's popup.
+    const WONDERS = [
+      { index: 0, name: 'The Colosseum',              type: 'new',     medium: 'Charcoal',                 lat: 41.8902, lng: 12.4922,  why: '' },
+      { index: 1, name: 'The Great Barrier Reef',     type: 'natural', medium: 'Color Pencil',             lat: -18.2871, lng: 147.6992, why: '' },
+      { index: 2, name: 'The Great Wall of China',    type: 'new',     medium: 'Chinese Ink',              lat: 40.4319, lng: 116.5704, why: '' },
+      { index: 3, name: 'Mount Everest',              type: 'natural', medium: 'Gouache',                  lat: 27.9881, lng: 86.9250,  why: '' },
+      { index: 4, name: 'The Taj Mahal',              type: 'new',     medium: 'Acrylic',                  lat: 27.1751, lng: 78.0421,  why: '' },
+      { index: 5, name: 'The Great Pyramids of Giza', type: 'old',     medium: 'Chalk Pastel',             lat: 29.9792, lng: 31.1342,  why: '' },
+      { index: 6, name: 'The Northern Lights',        type: 'natural', medium: 'Oil Pastel',               lat: 69.6492, lng: 18.9553,  why: '' },
+      { index: 7, name: 'Lighthouse of Alexandria',   type: 'old',     medium: 'Watercolor and Pen',       lat: 31.2140, lng: 29.8856,  why: '' },
+      { index: 8, name: 'Petra',                      type: 'new',     medium: 'Pointillism',              lat: 30.3285, lng: 35.4444,  why: '' },
+    ];
+    const LABEL = { old: 'Old Wonder', new: 'New Wonder', natural: 'Natural Wonder' };
+
+    document.addEventListener('DOMContentLoaded', () => {
+      if (typeof L === 'undefined') return; // map library failed to load; the gallery still works
+
+      const map = L.map('wonders-map', { scrollWheelZoom: false, worldCopyJump: true, zoomSnap: 0.25, minZoom: 1.5 });
+      L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
+        attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors',
+        maxZoom: 18,
+      }).addTo(map);
+
+      const thumbs = document.querySelectorAll('.gallery-item img');
+      const markers = WONDERS.map(w => {
+        const icon = L.divIcon({ className: '', html: `<div class="wonder-pin pin-${w.type}"></div>`, iconSize: [18, 18], iconAnchor: [9, 9] });
+        const popup = document.createElement('div');
+        popup.className = 'wonder-popup';
+        popup.innerHTML = `
+          <img src="${thumbs[w.index].getAttribute('src')}" alt="">
+          <h3>${w.name}</h3>
+          <p class="meta">${LABEL[w.type]} &middot; ${w.medium}</p>
+          ${w.why ? `<p class="why">${w.why}</p>` : ''}
+          <button type="button">View larger</button>`;
+        popup.querySelector('button').addEventListener('click', () => window.openArtwork(w.index));
+        return L.marker([w.lat, w.lng], { icon, title: w.name, alt: w.name }).bindPopup(popup).addTo(map);
+      });
+
+      map.fitBounds(L.featureGroup(markers).getBounds(), { padding: [40, 40] });
+    });
+  </script>
 </body>
 </html>

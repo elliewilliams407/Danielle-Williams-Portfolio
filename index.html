@@ -8,6 +8,10 @@
     <link href="https://fonts.googleapis.com/css?family=Roboto:400,700|Poppins:400,700,800italic&display=swap" rel="stylesheet">
     <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;1,700;1,800&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="style.css">
+    <script>
+      // apply the saved theme before the page paints (avoids a flash of the wrong theme)
+      document.documentElement.dataset.theme = localStorage.getItem('theme') || 'dark';
+    </script>
 </head>
 
 <script>
@@ -31,12 +35,37 @@ document.addEventListener('DOMContentLoaded', function () {
   });
 
   sections.forEach(section => observer.observe(section));
+
+  // light / dark toggle
+  const root = document.documentElement;
+  const toggle = document.getElementById('theme-toggle');
+  const syncToggle = () => {
+    const dark = root.dataset.theme === 'dark';
+    toggle.textContent = dark ? '☀' : '☾';
+    toggle.setAttribute('aria-label', dark ? 'Switch to light mode' : 'Switch to dark mode');
+  };
+  syncToggle();
+  toggle.addEventListener('click', () => {
+    root.dataset.theme = root.dataset.theme === 'dark' ? 'light' : 'dark';
+    localStorage.setItem('theme', root.dataset.theme);
+    syncToggle();
+  });
+
+  // volleyball tabs
+  const vbTabs = document.querySelectorAll('.vb-tab');
+  vbTabs.forEach(tab => tab.addEventListener('click', () => {
+    vbTabs.forEach(t => t.setAttribute('aria-selected', t === tab));
+    document.querySelectorAll('.vb-panel').forEach(panel => {
+      panel.hidden = panel.id !== tab.getAttribute('aria-controls');
+    });
+  }));
 });
 </script>
 
 <body>
     <main>
         <nav>
+            <button id="theme-toggle" class="theme-toggle" type="button" aria-label="Switch to light mode">☀</button>
             <ul>
                 <li><a href="#home">/home</a></li>
                 <li><a href="#me">/me</a></li>
@@ -57,7 +86,7 @@ document.addEventListener('DOMContentLoaded', function () {
 
             <div class="hero-content">
                 <h1>Danielle (Ellie) Williams</h1>
-                <p class="tagline">Chemical Engineering + Computer Science Student</p>
+                <p class="tagline"><span>Chemical Engineering</span> + <span>Computer Science</span> Student</p>
                 <p class="subtagline">Energy | Software | Data Engineering | Creative Technology</p>
                 <p class="welcome">Welcome to my personal portfolio! Explore my variety of experience and projects below.</p>
             </div>
@@ -119,8 +148,27 @@ document.addEventListener('DOMContentLoaded', function () {
 
                 <div class="mm-box mm-fact node-catmom"><span class="underline">Cat</span> mom</div>
                 <div class="mm-box mm-fact node-yoga">Recently has gotten<br>really into yoga</div>
-                <div class="mm-box mm-fact node-cta">I am currently searching for a full-time positionafter graduating in May 2027!</div>
+                <div class="mm-box mm-fact node-cta">I am currently searching for a full-time position after graduating in May 2027!</div>
 
+              </div>
+            </div>
+
+            <!-- TODO (Ellie): replace the [ADD ...] items with what you're actually learning -->
+            <div class="learning">
+              <h3 class="learning-title">Currently learning</h3>
+              <div class="learning-grid">
+                <div class="learning-card">
+                  <span class="learning-tag">In class</span>
+                  <p>[ADD: a course you're taking this semester]</p>
+                </div>
+                <div class="learning-card">
+                  <span class="learning-tag">In class</span>
+                  <p>[ADD: another course]</p>
+                </div>
+                <div class="learning-card">
+                  <span class="learning-tag">On my own</span>
+                  <p>[ADD: something you're teaching yourself]</p>
+                </div>
               </div>
             </div>
 
@@ -193,6 +241,14 @@ document.addEventListener('DOMContentLoaded', function () {
                   <a href="experience/NuWave/nuwave_details.html">Learn More</a>
                 </div>
 
+                <!-- Future: what comes after graduation -->
+                <div class="exp-node-line future" style="left:96%; top:61%; height:15%;"></div>
+                <div class="exp-node-circle future" style="left:96%; top:61%;"></div>
+                <a href="#contact" class="exp-future-box" style="left:100%; top:76%;" title="What's next? Maybe your team!">
+                  <span class="exp-future-q">?</span>
+                  <span class="exp-future-text">What's next?<br>Maybe your team!</span>
+                </a>
+
               </div>
             </div>
 
@@ -247,6 +303,15 @@ document.addEventListener('DOMContentLoaded', function () {
                 <div class="exp-mtl-milestone">GRADUATES COLLEGE</div>
               </div>
 
+              <div class="exp-mtl-item">
+                <div class="exp-mtl-dot future"></div>
+                <div class="exp-mtl-year">Next</div>
+                <a href="#contact" class="exp-future-box">
+                  <span class="exp-future-q">?</span>
+                  <span class="exp-future-text">What's next? Maybe your team!</span>
+                </a>
+              </div>
+
             </div>
         </section>
 
@@ -270,15 +335,26 @@ document.addEventListener('DOMContentLoaded', function () {
                     <h3>Art</h3>
                     <p>Ranging from intricate digital designs to traditional media, <b>my art projects</b> each telling a story through composition, color, and technique. Explore my gallery to see how creativity takes shape in unique and unexpected ways.</p>
                     <br>
-                    <a href="projects/Art/art_Details.html">Learn More</a> 
+                    <a href="projects/Art/art_Details.html">Learn More</a>
                 </div>
             </div>
+            <a href="projects/skills.html" class="skills-link">Browse projects by skill &rarr;</a>
         </section>
 
     <section id="volleyball">
         <div class="volleyball-content">
             <div class="volleyball-info">
                 <h2>Volleyball</h2>
+
+                <div class="vb-tabs" role="tablist">
+                    <button class="vb-tab" role="tab" aria-selected="true" aria-controls="vb-story">Story</button>
+                    <button class="vb-tab" role="tab" aria-selected="false" aria-controls="vb-leadership">Leadership &amp; Awards</button>
+                    <button class="vb-tab" role="tab" aria-selected="false" aria-controls="vb-photos">Photos</button>
+                    <button class="vb-tab" role="tab" aria-selected="false" aria-controls="vb-highlights">Highlights</button>
+                    <button class="vb-tab" role="tab" aria-selected="false" aria-controls="vb-beyond">Beyond the Court</button>
+                </div>
+
+                <div class="vb-panel" id="vb-story" role="tabpanel">
                 <p>
                 Being a collegiate student-athlete is not without its challenges. Like many things, there are good days and bad days.
                 I had to learn to separate myself as a competitor and myself as a person, student, and friend.
@@ -289,18 +365,44 @@ document.addEventListener('DOMContentLoaded', function () {
                 Being involved in two intensive, time-consuming obligations trained me to balance anything thrown my way.
                 Nothing has taught me more about myself than my time on Northeastern's volleyball team. Flexibility, assertiveness, effective communication, empathy, time management, self-awareness, and resilience: I will take these life skills with me when I leave college and continue to adapt and grow with life's challenges and successes.
                 </p>
-            </div>
-            <div class="volleyball-action">
-                <div class="volleyball-reflection">
-                    <ul><p>
+                </div>
+
+                <div class="vb-panel" id="vb-leadership" role="tabpanel" hidden>
+                    <ul class="vb-list">
                         <li>Member of Northeastern’s Varsity volleyball team <em>(2021–Present)</em></li>
                         <li>Dedicate over 35 hours per week for practice, lift, film, travel, competition, and more</li>
                         <li><b>Nominated and voted to act as lead captain <em>(2023–Present)</em></b></li>
                         <li>Serve as a representative on the Student-Athlete Advisory Committee <em>(2023–Present)</em></li>
-                        <li>Female Red & Black Dedication Award Recipient <em>(2025)</em></li>
-                    </p></ul>
+                        <li>Female Red &amp; Black Dedication Award Recipient <em>(2025)</em></li>
+                    </ul>
+                    <p class="vb-note"><b>Coach references:</b> available upon request.</p>
+                </div>
+
+                <div class="vb-panel" id="vb-photos" role="tabpanel" hidden>
+                    <!-- TODO (Ellie): add more photos from all four years to images/ and list them here -->
+                    <div class="vb-photos">
+                        <img src="images/mediaday.png" alt="Ellie at volleyball media day" loading="lazy">
+                        <img src="images/action_shot.png" alt="Ellie playing in a match" loading="lazy">
+                    </div>
+                </div>
+
+                <div class="vb-panel" id="vb-highlights" role="tabpanel" hidden>
+                    <!-- TODO (Ellie): fill in a few highlights per season -->
+                    <ul class="vb-list">
+                        <li>[ADD: season highlight]</li>
+                        <li>[ADD: season highlight]</li>
+                    </ul>
+                </div>
+
+                <div class="vb-panel" id="vb-beyond" role="tabpanel" hidden>
+                    <!-- TODO (Ellie): non-volleyball experiences through the sport -->
+                    <ul class="vb-list">
+                        <li>[ADD: redoing the team locker room: what you did and why]</li>
+                        <li>[ADD: club volleyball experience]</li>
+                    </ul>
                 </div>
             </div>
+            <div class="volleyball-action" role="img" aria-label="Ellie playing volleyball"></div>
         </div>
     </section>
 
@@ -313,7 +415,8 @@ document.addEventListener('DOMContentLoaded', function () {
     </section>
 
     <footer>
-        <p>2025 Danielle.</p>
+        <p>Designed and developed from scratch using HTML, CSS, and JavaScript. Hosted on GitHub Pages.</p>
+        <p>&copy; 2026 Danielle Williams</p>
     </footer>
     </div>
     </main>

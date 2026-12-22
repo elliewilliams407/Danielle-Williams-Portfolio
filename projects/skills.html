@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Browse Danielle Williams' projects by skill">
+  <title>Projects by Skill | Danielle Williams</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/devicon.min.css">
+  <script src="projects-data.js"></script>
+  <style>
+    .skills-intro { text-align: center; color: #aeb8b0; margin: -1rem auto 2rem; max-width: 640px; }
+
+    .skill-group { margin-bottom: 1.6rem; }
+    .skill-group h3 {
+      font-size: 0.85rem; letter-spacing: 1px; text-transform: uppercase;
+      color: var(--darker_eggshell); margin: 0 0 0.6rem;
+    }
+    .skill-chips { display: flex; flex-wrap: wrap; gap: 0.6rem; }
+
+    .skill-chip {
+      display: inline-flex; align-items: center; gap: 0.45rem;
+      padding: 0.45rem 0.8rem;
+      border: 2px solid #3a4b40; border-radius: 999px;
+      background: #1c2721; color: var(--eggshell);
+      font: inherit; font-size: 0.95rem; cursor: pointer;
+      transition: background 0.2s ease, border-color 0.2s ease, transform 0.15s ease;
+    }
+    .skill-chip i { font-size: 1.2rem; }
+    .skill-chip .count {
+      font-size: 0.75rem; font-weight: 700; min-width: 1.4em; text-align: center;
+      background: #3a4b40; border-radius: 999px; padding: 0 0.4em;
+    }
+    .skill-chip:hover { border-color: var(--green); transform: translateY(-2px); }
+    .skill-chip[aria-pressed="true"] { background: var(--green); border-color: var(--green); }
+    .skill-chip[aria-pressed="true"] .count { background: rgba(0,0,0,0.25); }
+
+    .results-heading { margin: 2.5rem 0 1rem; color: var(--eggshell); font-size: 1.3rem; }
+    .results-heading button {
+      margin-left: 0.8rem; font: inherit; font-size: 0.85rem; cursor: pointer;
+      background: none; border: none; color: var(--lime); text-decoration: underline;
+    }
+
+    .project-card .area {
+      display: inline-block; font-size: 0.75rem; font-weight: 700; letter-spacing: 0.5px;
+      text-transform: uppercase; color: var(--lime); margin-bottom: 0.4rem;
+    }
+    .project-card .tags { display: flex; flex-wrap: wrap; gap: 0.35rem; margin: -0.8rem 0 1.2rem; }
+    .project-card .tags span {
+      font-size: 0.75rem; padding: 0.15rem 0.5rem; border-radius: 999px;
+      border: 1px solid #3a4b40; color: #aeb8b0;
+    }
+    .project-card .tags span.match { border-color: var(--green); color: var(--eggshell); background: rgba(105,121,33,0.35); }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Projects by Skill</h1>
+    <p>Pick a skill to see every project and role where I've used it.</p>
+  </header>
+
+  <section>
+    <div id="skill-groups"></div>
+
+    <h2 class="results-heading"><span id="results-title">All projects</span><button id="clear" type="button" hidden>Show all</button></h2>
+    <div class="projects-grid" id="results" aria-live="polite"></div>
+  </section>
+
+  <footer>
+    <a href="../index.html#projects">&larr; Back to Projects</a>
+  </footer>
+
+  <script>
+    const groupsEl = document.getElementById('skill-groups');
+    const resultsEl = document.getElementById('results');
+    const titleEl = document.getElementById('results-title');
+    const clearBtn = document.getElementById('clear');
+    let active = null;
+
+    // count how many projects use each skill
+    const counts = {};
+    PROJECTS.forEach(p => p.tags.forEach(t => counts[t] = (counts[t] || 0) + 1));
+
+    // build the chips, grouped
+    const groups = {};
+    Object.entries(SKILLS).forEach(([name, [group, icon]]) => {
+      if (!counts[name]) return;
+      (groups[group] ||= []).push({ name, icon });
+    });
+    Object.entries(groups).forEach(([group, skills]) => {
+      const wrap = document.createElement('div');
+      wrap.className = 'skill-group';
+      wrap.innerHTML = `<h3>${group}</h3><div class="skill-chips"></div>`;
+      skills.forEach(({ name, icon }) => {
+        const chip = document.createElement('button');
+        chip.type = 'button';
+        chip.className = 'skill-chip';
+        chip.dataset.skill = name;
+        chip.setAttribute('aria-pressed', 'false');
+        chip.innerHTML = `${icon ? `<i class="${icon}" aria-hidden="true"></i>` : ''}<span>${name}</span><span class="count">${counts[name]}</span>`;
+        chip.addEventListener('click', () => select(active === name ? null : name));
+        wrap.querySelector('.skill-chips').appendChild(chip);
+      });
+      groupsEl.appendChild(wrap);
+    });
+
+    function render() {
+      const list = active ? PROJECTS.filter(p => p.tags.includes(active)) : PROJECTS;
+      titleEl.textContent = active ? `${list.length} using ${active}` : 'All projects';
+      clearBtn.hidden = !active;
+      resultsEl.innerHTML = '';
+      list.forEach(p => {
+        const card = document.createElement('div');
+        card.className = 'project-card';
+        card.innerHTML = `
+          <span class="area">${p.area}</span>
+          <h3>${p.title}</h3>
+          <p>${p.blurb}</p>
+          <div class="tags">${p.tags.map(t => `<span class="${t === active ? 'match' : ''}">${t}</span>`).join('')}</div>
+          <a href="../${p.url}">${p.area === 'Experience' ? 'View Role' : 'View Project'}</a>`;
+        resultsEl.appendChild(card);
+      });
+      document.querySelectorAll('.skill-chip').forEach(c => c.setAttribute('aria-pressed', c.dataset.skill === active));
+    }
+
+    function select(skill) {
+      active = skill;
+      history.replaceState(null, '', skill ? '#' + encodeURIComponent(skill) : location.pathname);
+      render();
+    }
+
+    clearBtn.addEventListener('click', () => select(null));
+
+    // allow deep links like skills.html#Python
+    const fromHash = decodeURIComponent(location.hash.slice(1));
+    select(SKILLS[fromHash] && counts[fromHash] ? fromHash : null);
+  </script>
+</body>
+</html>

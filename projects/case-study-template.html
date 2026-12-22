@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<!--
+  CASE STUDY TEMPLATE
+  ===================
+  How to use:
+    1. Copy this file into a project folder, e.g. projects/ComputerScience/project2/details.html
+    2. Fix the three relative paths marked PATH below (they assume the file sits
+       two folders deep, like projects/ComputerScience/project2/).
+    3. Fill in each [ADD ...] spot and delete the sections you don't need.
+
+  Engineering projects tell the story as:   Problem -> Solution -> Impact
+  CS projects add:                          Gallery, Code, Lessons Learned, GitHub, Demo
+  Both orders are below; delete what doesn't fit.
+
+  This file itself isn't linked from the site.
+-->
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>[ADD Project Name] | Danielle Williams</title>
+  <link rel="stylesheet" href="../style.css">            <!-- PATH: the section's own stylesheet -->
+  <link rel="stylesheet" href="../../case-study.css">    <!-- PATH -->
+  <!-- Prism: syntax highlighting for code snippets (only needed if the page has code) -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/prismjs@1.29.0/themes/prism-tomorrow.min.css">
+</head>
+<body>
+  <header>
+    <h1>[ADD Project Name]</h1>
+    <p>[ADD one sentence: what it is and why it matters]</p>
+  </header>
+
+  <article class="case-study">
+
+    <img class="cs-hero" src="hero.jpg" alt="[ADD describe the image]">
+
+    <!-- Optional "featured" badges: keep one or both, or delete -->
+    <span class="cs-badge">&#9733; Personal favorite</span>
+    <span class="cs-badge best">&#9733; Best showcase</span>
+
+    <dl class="cs-meta">
+      <div><dt>Course</dt><dd>[ADD]</dd></div>
+      <div><dt>Term</dt><dd>[ADD]</dd></div>
+      <div><dt>Team</dt><dd>[ADD names, or "Solo"]</dd></div>
+      <div><dt>My role</dt><dd>[ADD]</dd></div>
+    </dl>
+
+    <!-- Technologies: use the same names as projects/projects-data.js so they match the skills page -->
+    <ul class="cs-tags">
+      <li>[ADD tech]</li>
+      <li>[ADD tech]</li>
+    </ul>
+
+    <!-- ========== OVERVIEW (CS) or PROBLEM (Engineering) ========== -->
+    <section>
+      <h2>The Problem</h2>
+      <p>[ADD What were you asked to do or trying to solve? What were the constraints?]</p>
+    </section>
+
+    <section>
+      <h2>The Solution</h2>
+      <p>[ADD What did you build and why did you make the choices you made? Mention one thing that didn't work first.]</p>
+    </section>
+
+    <!-- ========== GALLERY ========== -->
+    <section>
+      <h2>Gallery</h2>
+      <div class="cs-gallery">
+        <figure>
+          <img src="step1.jpg" alt="[ADD]">
+          <figcaption>[ADD caption]</figcaption>
+        </figure>
+        <figure>
+          <img src="step2.jpg" alt="[ADD]">
+          <figcaption>[ADD caption]</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- ========== CODE SNIPPET (CS) ==========
+         Paste 10-20 lines you're proud of. Change language-java to
+         language-python, language-sql, language-javascript, language-racket, etc.
+         Escape < as &lt; and > as &gt; inside the code. -->
+    <section>
+      <h2>A Closer Look at the Code</h2>
+<pre><code class="language-java">// [ADD a short excerpt from your project]
+public class Example {
+  public static void main(String[] args) {
+    System.out.println("Hello, portfolio!");
+  }
+}</code></pre>
+      <p class="cs-code-caption">[ADD one line on what this code does and why it's interesting]</p>
+    </section>
+
+    <!-- ========== IMPACT ========== -->
+    <section>
+      <h2>The Impact</h2>
+      <p>[ADD What happened because of this work? Numbers beat adjectives.]</p>
+      <div class="cs-stats">
+        <div class="cs-stat"><strong>[#]</strong><span>[ADD what the number measures]</span></div>
+        <div class="cs-stat"><strong>[#]</strong><span>[ADD]</span></div>
+        <div class="cs-stat"><strong>[#]</strong><span>[ADD]</span></div>
+      </div>
+    </section>
+
+    <!-- ========== LESSONS LEARNED (CS) ========== -->
+    <section>
+      <h2>Lessons Learned</h2>
+      <ul>
+        <li>[ADD]</li>
+        <li>[ADD]</li>
+      </ul>
+    </section>
+
+    <!-- ========== DEMO (CS) ==========
+         For a video file in the project folder use <video>; for YouTube, swap in their embed <iframe>. -->
+    <section>
+      <h2>Demo</h2>
+      <video class="cs-video" src="demo.mp4" controls preload="metadata"></video>
+    </section>
+
+    <section>
+      <div class="cs-links">
+        <a href="[ADD GitHub URL]" target="_blank" rel="noopener">View on GitHub</a>
+      </div>
+    </section>
+
+  </article>
+
+  <footer>
+    <a href="../compsci_Details.html">&larr; Back to Projects</a>   <!-- PATH: the section's project list -->
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/prismjs@1.29.0/components/prism-core.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/prismjs@1.29.0/plugins/autoloader/prism-autoloader.min.js"></script>
+</body>
+</html>

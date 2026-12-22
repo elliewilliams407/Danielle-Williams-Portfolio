@@ -1,0 +1,136 @@
+/* =========================
+   Art galleries: "pinned to the wall" layout + lightbox
+   Shared by every art page; loaded after each page's own styles.
+   ========================= */
+
+/* gallery cards look like polaroids, slightly tilted, and straighten on hover */
+.gallery .gallery-item {
+  background: #FFFCE8;
+  padding: 12px 12px 0;
+  border-radius: 2px;
+  cursor: zoom-in;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.35);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.gallery .gallery-item:nth-child(3n + 1) { transform: rotate(-2deg); }
+.gallery .gallery-item:nth-child(3n + 2) { transform: rotate(1.5deg) translateY(10px); }
+.gallery .gallery-item:nth-child(3n + 3) { transform: rotate(-0.8deg); }
+
+.gallery .gallery-item:hover,
+.gallery .gallery-item:focus-visible {
+  transform: rotate(0deg) scale(1.03);
+  box-shadow: 0 14px 30px rgba(0, 0, 0, 0.5);
+  z-index: 2;
+  outline: none;
+}
+
+.gallery .gallery-item img {
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+}
+
+.gallery .gallery-item .caption {
+  background: transparent;
+  color: #1c1915;
+  padding: 12px 6px 16px;
+  font-size: 0.95rem;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .gallery .gallery-item { transition: none; }
+}
+
+/* ---------- lightbox ---------- */
+.lightbox {
+  border: none;
+  padding: 0;
+  background: transparent;
+  max-width: 96vw;
+  max-height: 96vh;
+  overflow: visible;
+  display: none;
+  align-items: center;
+  gap: 12px;
+}
+
+.lightbox[open] {
+  display: flex;
+}
+
+.lightbox::backdrop {
+  background: rgba(8, 9, 1, 0.88);
+}
+
+.lightbox figure {
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  max-width: min(900px, 80vw);
+}
+
+.lightbox .lb-img {
+  max-width: 100%;
+  max-height: 72vh;
+  object-fit: contain;
+  border: 10px solid #FFFCE8;
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.6);
+}
+
+.lightbox figcaption {
+  color: #FFFCE8;
+  text-align: center;
+  font-family: 'Segoe UI', Tahoma, sans-serif;
+  margin-top: 14px;
+  max-width: 700px;
+}
+
+.lightbox .lb-caption {
+  font-weight: 700;
+  font-size: 1.1rem;
+  margin: 0 0 6px;
+}
+
+.lightbox .lb-thoughts {
+  font-style: italic;
+  line-height: 1.5;
+  margin: 0 0 6px;
+}
+
+.lightbox .lb-count {
+  font-size: 0.8rem;
+  opacity: 0.6;
+  margin: 0;
+}
+
+.lightbox button {
+  background: transparent;
+  border: 2px solid rgba(255, 252, 232, 0.5);
+  color: #FFFCE8;
+  cursor: pointer;
+  font-size: 2rem;
+  line-height: 1;
+  width: 48px;
+  height: 48px;
+  flex-shrink: 0;
+  transition: background 0.2s ease;
+}
+
+.lightbox button:hover,
+.lightbox button:focus-visible {
+  background: rgba(255, 252, 232, 0.15);
+}
+
+.lightbox .lb-close {
+  position: fixed;
+  top: 16px;
+  right: 16px;
+}
+
+@media (max-width: 600px) {
+  .lightbox .lb-nav { position: fixed; bottom: 16px; }
+  .lightbox .lb-prev { left: 16px; }
+  .lightbox .lb-next { right: 16px; }
+  .lightbox figure { max-width: 92vw; }
+}
